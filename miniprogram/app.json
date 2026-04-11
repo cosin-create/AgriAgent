@@ -3,30 +3,5 @@
     "pages/index/index",
     "pages/ai/ai"
   ],
-  "window": {
-    "backgroundColor": "#F4F7F6",
-    "backgroundTextStyle": "light",
-    "navigationBarBackgroundColor": "#ffffff",
-    "navigationBarTitleText": "智农云 Agent",
-    "navigationBarTextStyle": "black"
-  },
-  "tabBar": {
-    "color": "#95a5a6",
-    "selectedColor": "#007aff",
-    "backgroundColor": "#ffffff",
-    "borderStyle": "white",
-    "list": [
-      {
-        "pagePath": "pages/index/index",
-        "text": "监控中枢"
-      },
-      {
-        "pagePath": "pages/ai/ai",
-        "text": "AI 专家"
-      }
-    ]
-  },
-  "sitemapLocation": "sitemap.json",
-  "style": "v2",
-  "lazyCodeLoading": "requiredComponents"
+  "sitemapLocation": "sitemap.json"
 }
