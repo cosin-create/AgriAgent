@@ -1,0 +1,128 @@
+<!--pages/index/index.wxml-->
+<view class="page-container">
+  <view class="bg-blob blob-top-right"></view>
+  <view class="bg-blob blob-middle-left"></view>
+
+  <scroll-view scroll-y class="main-scroll" enhanced show-scrollbar="false">
+    
+    <view class="header">
+      <view class="user-info">
+        <image class="avatar shadow-sm" src="/assets/avatar.png" mode="aspectFill"></image>
+        <view class="greeting-box">
+          <text class="greeting">{{userInfo.greeting}}，{{userInfo.name}}</text>
+          <view class="location">
+            <text class="material-symbols-outlined icon-sm">location_on</text>
+            <text>{{weather.location}} · {{weather.status}} {{weather.temp}}</text>
+          </view>
+        </view>
+      </view>
+      <view class="action-btn glass-btn shadow-sm">
+        <text class="material-symbols-outlined">notifications</text>
+        <view class="badge"></view>
+      </view>
+    </view>
+
+    <view class="ai-banner glass-panel shadow-md">
+      <view class="ai-content">
+        <view class="ai-title-box">
+          <text class="material-symbols-outlined text-primary">psychology</text>
+          <text class="ai-title">Agri_Agent 智能分析</text>
+        </view>
+        <text class="ai-desc">当前环境适宜作物生长。建议在下午2点增加 15% 的通风量以预防白粉病。</text>
+      </view>
+      <view class="ai-action">
+        <text class="material-symbols-outlined">arrow_forward_ios</text>
+      </view>
+    </view>
+
+    <view class="section-title">实时监测</view>
+    <view class="metrics-grid">
+      <view class="metric-card glass-panel shadow-sm">
+        <view class="metric-header">
+          <view class="icon-box bg-orange">
+            <text class="material-symbols-outlined text-orange">device_thermostat</text>
+          </view>
+          <text class="metric-name">温度</text>
+        </view>
+        <view class="metric-value">
+          <text class="num">{{environment.temperature}}</text><text class="unit">°C</text>
+        </view>
+      </view>
+      
+      <view class="metric-card glass-panel shadow-sm">
+        <view class="metric-header">
+          <view class="icon-box bg-blue">
+            <text class="material-symbols-outlined text-blue">water_drop</text>
+          </view>
+          <text class="metric-name">空气湿度</text>
+        </view>
+        <view class="metric-value">
+          <text class="num">{{environment.humidity}}</text><text class="unit">%</text>
+        </view>
+      </view>
+
+      <view class="metric-card glass-panel shadow-sm">
+        <view class="metric-header">
+          <view class="icon-box bg-yellow">
+            <text class="material-symbols-outlined text-yellow">light_mode</text>
+          </view>
+          <text class="metric-name">光照强度</text>
+        </view>
+        <view class="metric-value">
+          <text class="num">{{environment.light}}</text><text class="unit">lx</text>
+        </view>
+      </view>
+
+      <view class="metric-card glass-panel shadow-sm">
+        <view class="metric-header">
+          <view class="icon-box bg-brown">
+            <text class="material-symbols-outlined text-brown">grass</text>
+          </view>
+          <text class="metric-name">土壤水分</text>
+        </view>
+        <view class="metric-value">
+          <text class="num">{{environment.soil}}</text><text class="unit">%</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="section-header">
+      <text class="section-title">系统动态</text>
+      <text class="view-all">查看全部</text>
+    </view>
+    <view class="alerts-list">
+      <view class="alert-item glass-panel shadow-sm" wx:for="{{alerts}}" wx:key="id">
+        <view class="alert-icon {{item.type === 'warning' ? 'text-orange' : 'text-primary'}}">
+          <text class="material-symbols-outlined">{{item.type === 'warning' ? 'warning' : 'check_circle'}}</text>
+        </view>
+        <view class="alert-info">
+          <text class="alert-title">{{item.title}}</text>
+          <text class="alert-time">{{item.time}}</text>
+        </view>
+      </view>
+    </view>
+
+    <view style="height: 180rpx;"></view>
+  </scroll-view>
+
+  <view class="custom-tab-bar">
+    <view class="tab-inner glass-nav">
+      <view class="tab-item {{currentTab === 'home' ? 'active' : ''}}" bindtap="switchTab" data-tab="home">
+        <text class="material-symbols-outlined icon">home</text>
+        <text class="text">首页</text>
+      </view>
+      <view class="tab-item {{currentTab === 'ai' ? 'active' : ''}}" bindtap="switchTab" data-tab="ai">
+        <text class="material-symbols-outlined icon">psychology_alt</text>
+        <text class="text">农艺专家</text>
+      </view>
+      <view class="tab-item {{currentTab === 'sensors' ? 'active' : ''}}" bindtap="switchTab" data-tab="sensors">
+        <text class="material-symbols-outlined icon">sensors</text>
+        <text class="text">设备</text>
+      </view>
+      <view class="tab-item {{currentTab === 'profile' ? 'active' : ''}}" bindtap="switchTab" data-tab="profile">
+        <text class="material-symbols-outlined icon">person</text>
+        <text class="text">我的</text>
+      </view>
+    </view>
+  </view>
+</view>

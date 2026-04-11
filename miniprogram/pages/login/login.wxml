@@ -1,0 +1,65 @@
+<!--pages/login/login.wxml-->
+<view class="login-page">
+  <view class="blur-blob"></view>
+  
+  <view class="content-wrapper">
+    <view class="glass-card shadow-xl animate-fade-in">
+      <view class="header-text">
+        <text class="h1">欢迎回来</text>
+        <text class="p">请输入您的凭据以访问控制台</text>
+      </view>
+
+      <view class="form-area">
+        <view class="input-group">
+          <text class="label">用户名 / 邮箱</text>
+          <view class="input-wrap {{focusField === 'user' ? 'active' : ''}}">
+            <text class="material-icons icon">person</text>
+            <input 
+              placeholder="任意输入即可" 
+              placeholder-class="ph-style"
+              bindfocus="onFocus" 
+              bindblur="onBlur" 
+              data-field="user" 
+            />
+          </view>
+        </view>
+
+        <view class="input-group">
+          <view class="label-row">
+            <text class="label">密码</text>
+            <text class="forgot-link">忘记密码？</text>
+          </view>
+          <view class="input-wrap {{focusField === 'pwd' ? 'active' : ''}}">
+            <text class="material-icons icon">lock</text>
+            <input 
+              password 
+              placeholder="••••••••" 
+              placeholder-class="ph-style"
+              bindfocus="onFocus" 
+              bindblur="onBlur" 
+              data-field="pwd" 
+            />
+          </view>
+        </view>
+
+        <view class="agreement">
+          <checkbox-group bindchange="toggleAgree">
+            <label class="checkbox-label">
+              <checkbox value="agree" checked="{{isAgree}}" color="#006d37" style="transform:scale(0.7);" />
+              <text class="agree-text">我已阅读并同意 <text class="link">用户协议</text> 与 <text class="link">隐私政策</text></text>
+            </label>
+          </checkbox-group>
+        </view>
+
+        <button class="submit-btn" hover-class="btn-hover" bindtap="handleLogin">
+          立即登录
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <view class="system-status">
+    <view class="dot animate-pulse"></view>
+    <text>智能终端已就绪</text>
+  </view>
+</view>

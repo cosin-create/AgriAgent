@@ -1,0 +1,28 @@
+<view class="portal-container">
+  <view class="bg-layer"></view>
+
+  <view class="main-content animate-fade-in">
+    <view class="logo-wrapper shadow-glow">
+      <text class="material-icons">eco</text>
+    </view>
+    <text class="title">智农云</text>
+    <text class="subtitle">Agri_Agent Smart System</text>
+  </view>
+
+  <view class="bottom-action animate-slide-up">
+    <view class="divider">
+      <view class="line"></view>
+      <text class="text">请选择登录方式</text>
+      <view class="line"></view>
+    </view>
+    
+    <view class="btn-group">
+      <view class="circle-btn glass" bindtap="navToLogin">
+        <text class="material-icons">fingerprint</text>
+      </view>
+      <view class="circle-btn glass" bindtap="navToLogin">
+        <text class="material-icons">qr_code_scanner</text>
+      </view>
+    </view>
+  </view>
+</view>

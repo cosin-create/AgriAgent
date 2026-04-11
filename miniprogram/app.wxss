@@ -1,0 +1,6 @@
+@import "https://fonts.googleapis.com/icon?family=Material+Icons";
+
+/* 修复组件基础样式 */
+view, text, scroll-view, input, button {
+  box-sizing: border-box;
+}

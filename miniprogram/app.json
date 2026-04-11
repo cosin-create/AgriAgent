@@ -1,7 +1,7 @@
 {
   "pages": [
-    "pages/index/index",
-    "pages/ai/ai"
-  ],
-  "sitemapLocation": "sitemap.json"
+    "pages/portal/portal",
+    "pages/login/login",
+    "pages/index/index"
+  ]
 }

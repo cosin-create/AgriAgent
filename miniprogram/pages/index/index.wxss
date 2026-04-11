@@ -1,0 +1,169 @@
+/* miniprogram/pages/index/index.wxss */
+
+/* 引入 Material Icons (假设 app.wxss 中已全局引入，这里不重复) */
+
+.page-container {
+  width: 100vw;
+  height: 100vh;
+  background-color: #f8f9fa; /* Surface */
+  position: relative;
+  overflow: hidden;
+}
+
+/* 装饰性渐变背景光晕 */
+.bg-blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80rpx);
+  z-index: 0;
+  opacity: 0.6;
+}
+
+.blob-top-right {
+  top: -100rpx;
+  right: -100rpx;
+  width: 500rpx;
+  height: 500rpx;
+  background: radial-gradient(circle, rgba(97, 222, 138, 0.3) 0%, rgba(0, 109, 55, 0) 70%);
+}
+
+.blob-middle-left {
+  top: 40%;
+  left: -150rpx;
+  width: 400rpx;
+  height: 400rpx;
+  background: radial-gradient(circle, rgba(0, 104, 118, 0.15) 0%, transparent 70%);
+}
+
+.main-scroll {
+  width: 100%;
+  height: 100vh;
+  box-sizing: border-box;
+  padding: 40rpx;
+  position: relative;
+  z-index: 10;
+}
+
+/* 通用毛玻璃面板卡片 */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px); /* 兼容 iOS */
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 40rpx;
+}
+
+.shadow-sm { box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.03); }
+.shadow-md { box-shadow: 0 16rpx 40rpx rgba(0, 109, 55, 0.06); }
+
+/* --- 1. Header --- */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 40rpx; /* 避开状态栏 */
+  margin-bottom: 50rpx;
+}
+
+.user-info { display: flex; align-items: center; gap: 24rpx; }
+.avatar { width: 96rpx; height: 96rpx; border-radius: 50%; background: #ddd; border: 4rpx solid #fff; }
+.greeting-box { display: flex; flex-direction: column; }
+.greeting { font-size: 36rpx; font-weight: 800; color: #191c1d; }
+.location { display: flex; align-items: center; font-size: 24rpx; color: #5d625e; margin-top: 4rpx; }
+.icon-sm { font-size: 28rpx; margin-right: 6rpx; }
+
+.glass-btn {
+  width: 88rpx; height: 88rpx; border-radius: 50%;
+  display: flex; justify-content: center; align-items: center;
+  position: relative;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+}
+.glass-btn .material-symbols-outlined { color: #3d4a3f; font-size: 40rpx; }
+.badge { position: absolute; top: 20rpx; right: 20rpx; width: 16rpx; height: 16rpx; background: #ff5449; border-radius: 50%; border: 2rpx solid #fff;}
+
+/* --- 2. AI Banner --- */
+.ai-banner {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 32rpx 40rpx; margin-bottom: 50rpx;
+  background: linear-gradient(135deg, rgba(255,255,255,0.9) 0%, rgba(240,250,244,0.7) 100%);
+  border-left: 8rpx solid #006d37;
+}
+.ai-content { flex: 1; padding-right: 20rpx;}
+.ai-title-box { display: flex; align-items: center; gap: 12rpx; margin-bottom: 12rpx; }
+.ai-title { font-size: 28rpx; font-weight: 700; color: #006d37; }
+.ai-desc { font-size: 24rpx; color: #3d4a3f; line-height: 1.5; display: block;}
+.ai-action { color: #006d37; opacity: 0.6; }
+
+/* --- 3. Metrics Grid --- */
+.section-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 24rpx; margin-top: 40rpx;}
+.section-title { font-size: 32rpx; font-weight: 700; color: #191c1d; margin-bottom: 24rpx; }
+.view-all { font-size: 24rpx; color: #006d37; font-weight: 600; margin-bottom: 24rpx;}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.metric-card { padding: 32rpx; display: flex; flex-direction: column; }
+.metric-header { display: flex; align-items: center; gap: 16rpx; margin-bottom: 20rpx; }
+.icon-box { width: 64rpx; height: 64rpx; border-radius: 20rpx; display: flex; justify-content: center; align-items: center; }
+.metric-name { font-size: 26rpx; color: #5d625e; font-weight: 500; }
+.metric-value { display: flex; align-items: baseline; }
+.metric-value .num { font-size: 52rpx; font-weight: 800; color: #191c1d; font-family: 'Manrope', sans-serif;}
+.metric-value .unit { font-size: 24rpx; color: #717971; margin-left: 8rpx; font-weight: 600;}
+
+/* 卡片颜色体系 (基于 UI) */
+.bg-orange { background: rgba(255, 185, 97, 0.15); }
+.text-orange { color: #d97706; }
+.bg-blue { background: rgba(0, 104, 118, 0.1); }
+.text-blue { color: #006876; }
+.bg-yellow { background: rgba(250, 204, 21, 0.15); }
+.text-yellow { color: #ca8a04; }
+.bg-brown { background: rgba(134, 83, 0, 0.1); }
+.text-brown { color: #865300; }
+.text-primary { color: #006d37; }
+
+/* --- 4. Alerts List --- */
+.alerts-list { display: flex; flex-direction: column; gap: 24rpx; }
+.alert-item { display: flex; align-items: center; padding: 32rpx; gap: 24rpx; }
+.alert-icon .material-symbols-outlined { font-size: 48rpx; }
+.alert-info { display: flex; flex-direction: column; flex: 1; }
+.alert-title { font-size: 28rpx; font-weight: 600; color: #191c1d; margin-bottom: 6rpx; }
+.alert-time { font-size: 22rpx; color: #717971; }
+
+/* --- 5. 悬浮底部导航 (Custom Tab Bar) --- */
+.custom-tab-bar {
+  position: fixed;
+  bottom: 0; left: 0; right: 0;
+  padding: 0 40rpx 60rpx 40rpx; /* 适配底部安全区 */
+  z-index: 100;
+  pointer-events: none; /* 让外部容器不阻挡点击 */
+}
+
+.glass-nav {
+  pointer-events: auto; /* 恢复内部点击 */
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(32px);
+  -webkit-backdrop-filter: blur(32px);
+  padding: 24rpx 10rpx;
+  border-radius: 50rpx;
+  box-shadow: 0 -16rpx 64rpx rgba(25, 28, 29, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+}
+
+.tab-item {
+  display: flex; flex-direction: column; align-items: center; gap: 8rpx;
+  color: #a1a1aa; /* 默认灰色 */
+  transition: all 0.3s ease;
+}
+
+.tab-item.active { color: #006d37; transform: scale(1.05); }
+.tab-item .icon { font-size: 48rpx; font-variation-settings: 'FILL' 0; }
+.tab-item.active .icon { font-variation-settings: 'FILL' 1; } /* 激活时变为实心图标 */
+.tab-item .text { font-size: 20rpx; font-weight: 600; }
